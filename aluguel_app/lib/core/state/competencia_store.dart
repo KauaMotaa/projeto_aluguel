@@ -19,9 +19,18 @@ import '../utils/formatters.dart';
 /// Formata os rotulos como um ViewModel faria, pelo mesmo motivo: o
 /// seletor recebe String pronta e nao conhece Formatters.
 class CompetenciaStore extends ChangeNotifier {
-  CompetenciaStore(this._repo);
+  CompetenciaStore(this._repo, {DateTime Function()? relogio})
+      : _agora = relogio ?? DateTime.now;
 
   final CompetenciaRepository _repo;
+
+  /// De onde sai "hoje".
+  ///
+  /// Injetavel porque o teste nao pode depender do dia em que roda — e
+  /// essa licao saiu cara: o teste da virada do mes passava em novembro
+  /// porque o relogio real concordava com a resposta esperada, e so
+  /// reprovou quando dezembro chegou, com o bug ja em producao.
+  final DateTime Function() _agora;
 
   List<Competencia> _opcoes = const [];
   String? _escolhida;
@@ -34,7 +43,7 @@ class CompetenciaStore extends ChangeNotifier {
 
   /// Enquanto a lista nao chegou, vale o mes do relogio do aparelho: as
   /// telas pedem a competencia antes de o seletor ter resposta.
-  String get atual => _escolhida ?? doMes(DateTime.now());
+  String get atual => _escolhida ?? doMes(_agora());
 
   String get formatada => Formatters.competencia(atual);
 
@@ -57,8 +66,17 @@ class CompetenciaStore extends ChangeNotifier {
 
     try {
       _opcoes = await _repo.listar();
+
       // Mantem a escolha de quem esta usando, se ela continuar na lista.
-      if (_opcoes.isNotEmpty && selecionada == null) {
+      //
+      // A pergunta e sobre `_escolhida`, e nao sobre `selecionada`: esta
+      // compara com `atual`, que cai no mes do relogio quando ninguem
+      // escolheu nada. Era por ai que o mes do calendario se fazia passar
+      // por escolha do usuario e desviava a regra do mes com lancamento.
+      final escolhaValida = _escolhida != null &&
+          _opcoes.any((opcao) => opcao.valor == _escolhida);
+
+      if (_opcoes.isNotEmpty && !escolhaValida) {
         _escolhida = _padrao().valor;
       }
     } on ApiException catch (e) {

@@ -5,8 +5,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/api_falsa.dart';
 
 void main() {
-  CompetenciaStore store(ApiFalsa api) =>
-      CompetenciaStore(CompetenciaRepository(api.cliente));
+  // O relogio e fixo em todos os testes, e nao por capricho: a versao
+  // anterior destes testes usava o relogio de verdade, e o da virada do
+  // mes passou verde novembro inteiro porque a data real concordava com
+  // a resposta esperada. Reprovou sozinho em 1 de dezembro, com o bug ja
+  // entregue. Teste que muda de resultado conforme o dia nao e teste.
+  CompetenciaStore store(ApiFalsa api, {DateTime? hoje}) => CompetenciaStore(
+        CompetenciaRepository(api.cliente),
+        relogio: () => hoje ?? DateTime(2026, 11, 26),
+      );
 
   ApiFalsa comMeses() => ApiFalsa({
         'GET /competencias': [
@@ -46,10 +53,9 @@ void main() {
   });
 
   test('sem a lista, cai no mes do relogio do aparelho', () {
-    final loja = store(comMeses());
+    final loja = store(comMeses(), hoje: DateTime(2027, 3, 9));
 
-    final agora = DateTime.now();
-    expect(loja.atual, CompetenciaStore.doMes(agora));
+    expect(loja.atual, '2027-03');
     expect(loja.selecionada, isNull);
   });
 
@@ -126,17 +132,59 @@ void main() {
       // Dia 1 de dezembro: dezembro entra na lista porque e o mes do
       // calendario, mas esta vazio. Abrir nele deixaria o painel zerado
       // enquanto quem usa ainda esta cobrando novembro, que vence dia 10.
-      final loja = store(ApiFalsa({
-        'GET /competencias': [
-          competenciaJson('2026-12', atual: true, temLancamento: false),
-          competenciaJson('2026-11', cobrancas: 3, imoveisFechados: 2),
-          competenciaJson('2026-10', cobrancas: 3, imoveisFechados: 2),
-        ],
-      }));
+      //
+      // O relogio vai em dezembro de proposito: e com ele ali que o bug
+      // aparecia, porque `atual` caia no mes do calendario e esse mes,
+      // por estar na lista, passava por escolha de quem usa.
+      final loja = store(
+        ApiFalsa({
+          'GET /competencias': [
+            competenciaJson('2026-12', atual: true, temLancamento: false),
+            competenciaJson('2026-11', cobrancas: 3, imoveisFechados: 2),
+            competenciaJson('2026-10', cobrancas: 3, imoveisFechados: 2),
+          ],
+        }),
+        hoje: DateTime(2026, 12, 1),
+      );
       await loja.carregar();
 
       expect(loja.atual, '2026-11');
       expect(loja.formatada, 'Novembro de 2026');
+    });
+
+    test('o mes do calendario nao conta como escolha de quem usa', () async {
+      // O mesmo cenario, no dia 20: ja faz tempo que dezembro virou, e
+      // ninguem tocou no seletor. Continua tendo de abrir em novembro.
+      final loja = store(
+        ApiFalsa({
+          'GET /competencias': [
+            competenciaJson('2026-12', atual: true, temLancamento: false),
+            competenciaJson('2026-11', cobrancas: 3, imoveisFechados: 2),
+          ],
+        }),
+        hoje: DateTime(2026, 12, 20),
+      );
+      await loja.carregar();
+
+      expect(loja.atual, '2026-11');
+    });
+
+    test('recarregar nao desfaz a escolha de quem usa', () async {
+      final loja = store(
+        ApiFalsa({
+          'GET /competencias': [
+            competenciaJson('2026-12', atual: true, temLancamento: false),
+            competenciaJson('2026-11', cobrancas: 3, imoveisFechados: 2),
+          ],
+        }),
+        hoje: DateTime(2026, 12, 1),
+      );
+      await loja.carregar();
+
+      loja.selecionar('2026-12');
+      await loja.carregar();
+
+      expect(loja.atual, '2026-12', reason: 'ele escolheu dezembro de fato');
     });
 
     test('o mes novo continua no seletor, a um toque', () async {
