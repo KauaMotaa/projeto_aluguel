@@ -114,8 +114,8 @@ vai para o painel, inquilino vai para o painel dele.
 6. **Fatura da concessionária** — o valor da conta e o consumo do relógio
    geral, um par por medidor. A tela mostra quanto os submedidores já
    somam e recusa consumo menor que isso.
-7. **Confirmar** e gerar as cobranças. Volte ao painel e puxe para baixo:
-   os status aparecem.
+7. **Confirmar** e gerar as cobranças. O painel se atualiza sozinho na
+   volta: os totais deixam de ser R$ 0,00 e os status aparecem.
 8. **Registrar o pagamento** — toque no card de uma unidade com cobrança
    aberta. A folha mostra a quebra entre aluguel, água e energia, o valor
    já preenchido com o total e a forma de pagamento.

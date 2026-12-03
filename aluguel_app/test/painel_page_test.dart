@@ -4,6 +4,7 @@ import 'package:aluguel_app/data/repositories/auth_repository.dart';
 import 'package:aluguel_app/data/repositories/cadastro_repository.dart';
 import 'package:aluguel_app/data/repositories/cobranca_repository.dart';
 import 'package:aluguel_app/data/repositories/competencia_repository.dart';
+import 'package:aluguel_app/data/repositories/fechamento_repository.dart';
 import 'package:aluguel_app/data/repositories/imovel_repository.dart';
 import 'package:aluguel_app/features/unidades/view/painel_page.dart';
 import 'package:aluguel_app/features/unidades/viewmodel/painel_viewmodel.dart';
@@ -50,6 +51,9 @@ void main() {
           Provider(create: (_) => ImovelRepository(api.cliente)),
           Provider(create: (_) => CobrancaRepository(api.cliente)),
           Provider(create: (_) => CadastroRepository(api.cliente)),
+          // A previa abre numa rota propria e le o repositorio dela de
+          // novo, entao ele precisa estar acima do Navigator.
+          Provider(create: (_) => FechamentoRepository(api.cliente)),
           Provider(create: (_) => CompetenciaRepository(api.cliente)),
           ChangeNotifierProvider(
             create: (ctx) =>
@@ -226,6 +230,42 @@ void main() {
     expect(find.text('Compartilhar com o inquilino'), findsOneWidget);
     expect(find.widgetWithText(ElevatedButton, 'Registrar pagamento'),
         findsOneWidget);
+  });
+
+  testWidgets('voltando do fechamento, o painel se atualiza sozinho',
+      (tester) async {
+    // Sem isto a tela volta dizendo "mes ainda nao fechado" logo depois
+    // de anunciar "3 cobrancas geradas" — e quem ve conclui que a funcao
+    // nao funcionou. Pedir para puxar a lista para baixo nao serve: a
+    // contradicao ja apareceu.
+    final api = cenario();
+    api.rotas['GET /imoveis/1/competencias/2026-11/previa'] = {
+      'imovel_id': 1,
+      'competencia': '2026-11',
+      'agua': null,
+      'energia': null,
+      'unidades': <Object>[],
+      'total_geral': 0,
+      'alertas': [
+        {'codigo': 'fatura_faltando', 'unidade_id': null,
+         'mensagem': 'Fatura de agua nao foi lancada'},
+      ],
+      'pode_fechar': false,
+    };
+    await abrirPainel(tester, api);
+
+    final antes = api.ordem.where((r) => r == 'GET /unidades').length;
+
+    await tester.tap(find.text('Fechar mes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Previa do fechamento'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    final depois = api.ordem.where((r) => r == 'GET /unidades').length;
+    expect(depois, greaterThan(antes),
+        reason: 'o painel tem de recarregar na volta');
   });
 
   testWidgets('erro de rede mostra a tela de tentar de novo', (tester) async {

@@ -68,6 +68,20 @@ class _PainelPageState extends State<PainelPage> {
     await vm.carregar();
   }
 
+  /// Abre uma tela que pode mudar o mes e recarrega o painel na volta.
+  ///
+  /// Vale para leituras e para o fechamento. As duas mexem no que o
+  /// painel mostra — a segunda gera as cobrancas —, e sem recarregar a
+  /// tela volta dizendo "mes ainda nao fechado" logo depois de anunciar
+  /// que fechou. Nao da para pedir que quem esta usando puxe a lista
+  /// para baixo: ele acabou de ver o app se contradizer.
+  Future<void> _abrirERecarregar(Widget tela) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => tela),
+    );
+    if (mounted) await context.read<PainelViewModel>().carregar();
+  }
+
   /// Cadastra uma unidade nova. A lista de pontos e as identificacoes ja
   /// usadas saem do painel, que acabou de carregar as duas coisas.
   Future<void> _novaUnidade() async {
@@ -220,12 +234,10 @@ class _PainelPageState extends State<PainelPage> {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => LeiturasPage(
-                        imovelId: grupo.imovel.id,
-                        endereco: grupo.imovel.endereco,
-                      ),
+                  onPressed: () => _abrirERecarregar(
+                    LeiturasPage(
+                      imovelId: grupo.imovel.id,
+                      endereco: grupo.imovel.endereco,
                     ),
                   ),
                   icon: const Icon(Icons.speed_outlined, size: 18),
@@ -235,12 +247,10 @@ class _PainelPageState extends State<PainelPage> {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => PreviaPage(
-                        imovelId: grupo.imovel.id,
-                        endereco: grupo.imovel.endereco,
-                      ),
+                  onPressed: () => _abrirERecarregar(
+                    PreviaPage(
+                      imovelId: grupo.imovel.id,
+                      endereco: grupo.imovel.endereco,
                     ),
                   ),
                   icon: const Icon(Icons.calculate_outlined, size: 18),
