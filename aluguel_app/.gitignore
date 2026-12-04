@@ -23,3 +23,8 @@ web/
 linux/
 macos/
 windows/
+
+# Gerados por `flutter create` ao adicionar uma plataforma, e que nao
+# sao do projeto: o teste de exemplo quebra o `flutter test`.
+test/widget_test.dart
+.metadata
