@@ -11,10 +11,7 @@ API mock em FastAPI.
 
 ## Como rodar
 
-O passo a passo está em **[COMECE_AQUI.md](COMECE_AQUI.md)** — ou, se a
-máquina não tem Flutter e Python ainda, em
-**[INSTALAR.md](INSTALAR.md)**, que começa no download do Android Studio.
-Em resumo:
+O passo a passo está em **[COMECE_AQUI.md](COMECE_AQUI.md)**. Em resumo:
 suba o mock, gere as pastas de plataforma do Flutter e rode.
 
 ```bash

@@ -7,10 +7,6 @@ Duas partes, nesta pasta:
 | `api_mock/` | backend mock em FastAPI, com o cálculo do rateio |
 | `aluguel_app/` | app Flutter em MVVM |
 
-> Está num computador novo, sem Flutter nem Python? Comece pelo
-> **[INSTALAR.md](INSTALAR.md)**, que cobre desde o download do Android
-> Studio. Este arquivo aqui assume que as ferramentas já estão de pé.
-
 Suba o mock primeiro: sem ele o app abre, mas não tem o que mostrar.
 
 ---
