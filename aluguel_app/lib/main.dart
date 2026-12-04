@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'core/state/competencia_store.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/moldura_de_celular.dart';
 import 'data/datasources/api_client.dart';
 import 'data/datasources/leituras_locais.dart';
 import 'data/repositories/auth_repository.dart';
@@ -73,6 +74,9 @@ class AluguelApp extends StatelessWidget {
         title: 'Gestao de aluguel',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
+        // Envolve toda tela, inclusive as que o Navigator abre por cima.
+        // No Android nao faz nada; na web segura a largura de celular.
+        builder: (_, tela) => MolduraDeCelular(child: tela ?? const SizedBox()),
         home: const LoginPage(),
       ),
     );
