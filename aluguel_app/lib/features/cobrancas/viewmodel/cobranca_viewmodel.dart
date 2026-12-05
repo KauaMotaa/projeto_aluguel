@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/texto_cobranca.dart';

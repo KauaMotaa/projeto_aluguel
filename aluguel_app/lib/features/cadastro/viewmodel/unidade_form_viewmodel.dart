@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../../../data/datasources/api_client.dart';
 import '../../../data/models/imovel.dart';
