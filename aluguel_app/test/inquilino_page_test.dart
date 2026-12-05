@@ -143,7 +143,8 @@ void main() {
       cobranca(aviso: avisoJson(valor: 101113)),
     ];
 
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Avisar o proprietario'));
+    await tester
+        .tap(find.widgetWithText(ElevatedButton, 'Avisar o proprietario'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('so fica paga quando'), findsNothing,

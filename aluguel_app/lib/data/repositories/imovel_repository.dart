@@ -9,9 +9,7 @@ class ImovelRepository {
 
   Future<List<Imovel>> listarImoveis() async {
     final json = await _api.get('/imoveis') as List;
-    return json
-        .map((e) => Imovel.fromJson(e as Map<String, dynamic>))
-        .toList();
+    return json.map((e) => Imovel.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   Future<List<Unidade>> listarUnidades({String? competencia}) async {

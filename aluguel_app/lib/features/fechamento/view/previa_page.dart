@@ -65,8 +65,7 @@ class _PreviaView extends StatelessWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Previa do fechamento',
-                style: AppTypography.appBar),
+            const Text('Previa do fechamento', style: AppTypography.appBar),
             Text(
               '$endereco  ·  ${vm.competenciaFormatada}',
               style: AppTypography.caption.copyWith(
@@ -133,8 +132,8 @@ class _PreviaView extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(vm.resumoCobrancas,
-                              style: AppTypography.caption
-                                  .copyWith(fontSize: 13)),
+                              style:
+                                  AppTypography.caption.copyWith(fontSize: 13)),
                         ),
                         Text(
                           vm.totalFormatado,
@@ -191,7 +190,8 @@ class _Alertas extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.error_outline, size: 16, color: AppColors.danger),
+              const Icon(Icons.error_outline,
+                  size: 16, color: AppColors.danger),
               const SizedBox(width: 6),
               Text(
                 'Pendencias que travam o fechamento',

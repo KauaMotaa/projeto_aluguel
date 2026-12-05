@@ -136,7 +136,8 @@ class CompetenciaStore extends ChangeNotifier {
       final n = opcao.cobrancas;
       partes.add('Fechado  ·  $n ${n == 1 ? 'cobranca' : 'cobrancas'}');
     } else if (opcao.parcial) {
-      partes.add('${opcao.imoveisFechados} de ${opcao.imoveis} pontos fechados');
+      partes
+          .add('${opcao.imoveisFechados} de ${opcao.imoveis} pontos fechados');
     } else {
       partes.add('Nenhum ponto fechado');
     }

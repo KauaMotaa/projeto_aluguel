@@ -31,8 +31,34 @@ class ContratoFormViewModel extends ChangeNotifier {
   /// Dias que a API aceita como vencimento. Para em 28 porque fevereiro
   /// existe: dia 30 nao daria data valida em todo mes.
   static const List<int> diasVencimento = [
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
-    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
   ];
 
   List<Inquilino> _inquilinos = const [];

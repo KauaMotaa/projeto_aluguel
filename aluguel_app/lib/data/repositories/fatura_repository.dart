@@ -15,9 +15,7 @@ class FaturaRepository {
     final json = await _api.get('/imoveis/$imovelId/faturas', query: {
       'competencia': competencia,
     }) as List;
-    return json
-        .map((e) => Fatura.fromJson(e as Map<String, dynamic>))
-        .toList();
+    return json.map((e) => Fatura.fromJson(e as Map<String, dynamic>)).toList();
   }
 
   Future<void> lancar({

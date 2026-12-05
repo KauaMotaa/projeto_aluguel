@@ -75,7 +75,8 @@ class LeiturasLocais {
     if (bruto == null) return {};
 
     final mapa = jsonDecode(bruto) as Map<String, dynamic>;
-    return mapa.map((chave, valor) => MapEntry(chave, (valor as num).toDouble()));
+    return mapa
+        .map((chave, valor) => MapEntry(chave, (valor as num).toDouble()));
   }
 
   /// Guarda o que acabou de ser digitado, por cima do que ja houvesse.

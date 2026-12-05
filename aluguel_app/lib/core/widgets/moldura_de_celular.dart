@@ -46,7 +46,10 @@ class MolduraDeCelular extends StatelessWidget {
             color: AppColors.background,
             borderRadius: BorderRadius.circular(24),
             boxShadow: const [
-              BoxShadow(color: AppColors.sombra, blurRadius: 28, offset: Offset(0, 8)),
+              BoxShadow(
+                  color: AppColors.sombra,
+                  blurRadius: 28,
+                  offset: Offset(0, 8)),
             ],
           ),
           child: child,

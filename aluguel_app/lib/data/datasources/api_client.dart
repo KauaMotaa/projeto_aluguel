@@ -51,7 +51,8 @@ class ApiClient {
   }
 
   Future<dynamic> get(String caminho, {Map<String, dynamic>? query}) async {
-    return _executar(() => _cliente.get(_url(caminho, query), headers: _cabecalhos));
+    return _executar(
+        () => _cliente.get(_url(caminho, query), headers: _cabecalhos));
   }
 
   Future<dynamic> post(String caminho, {Object? corpo}) async {

@@ -10,9 +10,9 @@ class FechamentoRepository {
     required int imovelId,
     required String competencia,
   }) async {
-    final json = await _api
-            .get('/imoveis/$imovelId/competencias/$competencia/previa')
-        as Map<String, dynamic>;
+    final json =
+        await _api.get('/imoveis/$imovelId/competencias/$competencia/previa')
+            as Map<String, dynamic>;
     return Previa.fromJson(json);
   }
 

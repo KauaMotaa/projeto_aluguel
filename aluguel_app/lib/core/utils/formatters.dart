@@ -55,8 +55,18 @@ class Formatters {
   /// mes empurra a coluna de valores para fora da tela.
   static String competenciaCurta(String valor) {
     const meses = [
-      'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-      'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez',
+      'Jan',
+      'Fev',
+      'Mar',
+      'Abr',
+      'Mai',
+      'Jun',
+      'Jul',
+      'Ago',
+      'Set',
+      'Out',
+      'Nov',
+      'Dez',
     ];
     final partes = valor.split('-');
     if (partes.length != 2) return valor;

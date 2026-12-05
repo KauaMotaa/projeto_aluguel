@@ -43,8 +43,7 @@ void main() {
     expect(loja.atual, '2026-09');
   });
 
-  test('selecionar devolve false para o mes que ja estava escolhido',
-      () async {
+  test('selecionar devolve false para o mes que ja estava escolhido', () async {
     final loja = store(comMeses());
     await loja.carregar();
 
@@ -60,7 +59,8 @@ void main() {
   });
 
   test('erro da API vira mensagem e lista vazia', () async {
-    final api = ApiFalsa({'GET /competencias': const Falha(401, 'Token invalido')});
+    final api =
+        ApiFalsa({'GET /competencias': const Falha(401, 'Token invalido')});
     final loja = store(api);
 
     await loja.carregar();

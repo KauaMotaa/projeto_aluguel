@@ -38,7 +38,12 @@ void main() {
           cobrancaJson(1, aluguel: 65000, agua: 12534, energia: 23000),
         ],
         'GET /inquilinos': [
-          {'id': 1, 'nome': 'Pedro Lima', 'telefone': '', 'unidades': <String>[]},
+          {
+            'id': 1,
+            'nome': 'Pedro Lima',
+            'telefone': '',
+            'unidades': <String>[]
+          },
         ],
       });
 
@@ -87,8 +92,7 @@ void main() {
     expect(find.text('Kitnet 03'), findsOneWidget);
   });
 
-  testWidgets('o seletor lista os meses e troca a competencia',
-      (tester) async {
+  testWidgets('o seletor lista os meses e troca a competencia', (tester) async {
     final api = cenario();
     await abrirPainel(tester, api);
 
@@ -152,8 +156,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Identificacao'), findsOneWidget);
-    expect(find.text('Ja tem 2 unidades: Kitnet 01, Kitnet 03'),
-        findsOneWidget);
+    expect(
+        find.text('Ja tem 2 unidades: Kitnet 01, Kitnet 03'), findsOneWidget);
   });
 
   testWidgets('registrar o pagamento fecha a folha e recarrega o painel',
@@ -182,11 +186,12 @@ void main() {
           valorAluguel: null),
     ];
     api.rotas['GET /cobrancas'] = [
-      cobrancaJson(1, aluguel: 65000, agua: 12534, energia: 23000,
-          status: 'paga'),
+      cobrancaJson(1,
+          aluguel: 65000, agua: 12534, energia: 23000, status: 'paga'),
     ];
 
-    await tester.tap(find.widgetWithText(ElevatedButton, 'Registrar pagamento'));
+    await tester
+        .tap(find.widgetWithText(ElevatedButton, 'Registrar pagamento'));
     await tester.pumpAndSettle();
 
     expect(find.text('Total da cobranca'), findsNothing,
@@ -247,8 +252,11 @@ void main() {
       'unidades': <Object>[],
       'total_geral': 0,
       'alertas': [
-        {'codigo': 'fatura_faltando', 'unidade_id': null,
-         'mensagem': 'Fatura de agua nao foi lancada'},
+        {
+          'codigo': 'fatura_faltando',
+          'unidade_id': null,
+          'mensagem': 'Fatura de agua nao foi lancada'
+        },
       ],
       'pode_fechar': false,
     };

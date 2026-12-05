@@ -87,7 +87,8 @@ class LeiturasViewModel extends ChangeNotifier {
     // dois lancamentos e podem ficar pendentes separados.
     final pendentes = _linhas.fold<int>(
       0,
-      (soma, l) => soma + (l.pendenteAgua ? 1 : 0) + (l.pendenteEnergia ? 1 : 0),
+      (soma, l) =>
+          soma + (l.pendenteAgua ? 1 : 0) + (l.pendenteEnergia ? 1 : 0),
     );
     if (pendentes > 0) {
       final leituras =
@@ -177,10 +178,10 @@ class LeiturasViewModel extends ChangeNotifier {
       // O que ja estava lancado tambem passa pela conferencia: o mes pode
       // ter sido digitado errado antes, e so agora ha historico para ver.
       for (final linha in _linhas) {
-        linha.avisoAgua = _foraDoPadrao(
-            linha.agua, _digitado(linha.controllerAgua));
-        linha.avisoEnergia = _foraDoPadrao(
-            linha.energia, _digitado(linha.controllerEnergia));
+        linha.avisoAgua =
+            _foraDoPadrao(linha.agua, _digitado(linha.controllerAgua));
+        linha.avisoEnergia =
+            _foraDoPadrao(linha.energia, _digitado(linha.controllerEnergia));
       }
     } on ApiException catch (e) {
       _erro = e.mensagem;
@@ -235,7 +236,8 @@ class LeiturasViewModel extends ChangeNotifier {
     } else if (valor == null) {
       erro = 'Numero invalido';
     } else if (valor < anterior) {
-      final formatado = Formatters.numero(anterior, casas: tipo == 'agua' ? 1 : 0);
+      final formatado =
+          Formatters.numero(anterior, casas: tipo == 'agua' ? 1 : 0);
       erro = 'Menor que a anterior ($formatado)';
     }
 
@@ -288,7 +290,11 @@ class LeiturasViewModel extends ChangeNotifier {
       final agua = _digitado(linha.controllerAgua);
       final energia = _digitado(linha.controllerEnergia);
       if (agua != null) {
-        corpo.add({'unidade_id': linha.unidadeId, 'tipo': 'agua', 'valor_atual': agua});
+        corpo.add({
+          'unidade_id': linha.unidadeId,
+          'tipo': 'agua',
+          'valor_atual': agua
+        });
       }
       if (energia != null) {
         corpo.add({

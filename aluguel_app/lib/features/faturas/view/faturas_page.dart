@@ -54,8 +54,7 @@ class _FaturasView extends StatelessWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Fatura da concessionaria',
-                style: AppTypography.appBar),
+            const Text('Fatura da concessionaria', style: AppTypography.appBar),
             Text(
               '$endereco  ·  ${vm.competenciaFormatada}',
               style: AppTypography.caption.copyWith(
@@ -134,8 +133,7 @@ class _FaturasView extends StatelessWidget {
                               if (!context.mounted) return;
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content:
-                                      Text(ok ? 'Fatura salva' : vm.erro!),
+                                  content: Text(ok ? 'Fatura salva' : vm.erro!),
                                 ),
                               );
                               if (ok) Navigator.of(context).pop(true);

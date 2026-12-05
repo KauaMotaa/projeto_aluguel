@@ -78,7 +78,8 @@ class UnidadeFormViewModel extends ChangeNotifier {
       _erroIdentificacao = null; // campo em branco nao e erro, so nao salva
     } else if (texto.length < 2) {
       _erroIdentificacao = 'Nome muito curto';
-    } else if (atuais.any((nome) => nome.toLowerCase() == texto.toLowerCase())) {
+    } else if (atuais
+        .any((nome) => nome.toLowerCase() == texto.toLowerCase())) {
       _erroIdentificacao = 'Este ponto ja tem uma unidade com esse nome';
     } else {
       _erroIdentificacao = null;

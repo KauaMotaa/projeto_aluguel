@@ -192,8 +192,7 @@ class FaturasViewModel extends ChangeNotifier {
   String tituloDe(LinhaFatura linha) =>
       linha.tipo == 'agua' ? 'Agua' : 'Energia';
 
-  String unidadeDe(LinhaFatura linha) =>
-      linha.tipo == 'agua' ? 'm³' : 'kWh';
+  String unidadeDe(LinhaFatura linha) => linha.tipo == 'agua' ? 'm³' : 'kWh';
 
   String statusDe(LinhaFatura linha) =>
       linha.jaLancada ? 'Lancada' : 'Pendente';

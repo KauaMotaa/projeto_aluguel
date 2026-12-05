@@ -68,7 +68,8 @@ class _AvisoView extends StatelessWidget {
     final vm = context.watch<AvisoPagamentoViewModel>();
 
     return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg,
@@ -114,7 +115,8 @@ class _AvisoView extends StatelessWidget {
             TextField(
               controller: vm.controllerValor,
               onChanged: (_) => vm.validar(),
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
               ],
@@ -152,8 +154,8 @@ class _AvisoView extends StatelessWidget {
                           side: const BorderSide(color: AppColors.borderStrong),
                           foregroundColor: AppColors.textPrimary,
                         ),
-                        child: Text(vm.dataFormatada,
-                            style: AppTypography.body),
+                        child:
+                            Text(vm.dataFormatada, style: AppTypography.body),
                       ),
                     ],
                   ),
@@ -187,7 +189,8 @@ class _AvisoView extends StatelessWidget {
             ],
             const SizedBox(height: AppSpacing.lg),
             AppButton.primary(
-              label: vm.corrigindo ? 'Corrigir o aviso' : 'Avisar o proprietario',
+              label:
+                  vm.corrigindo ? 'Corrigir o aviso' : 'Avisar o proprietario',
               carregando: vm.salvando,
               onPressed: vm.podeSalvar ? () => _enviar(context) : null,
             ),

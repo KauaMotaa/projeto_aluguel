@@ -32,7 +32,10 @@ void main() {
         ],
         'GET /cobrancas': [
           cobrancaJson(1,
-              unidadeId: 1, aluguel: 65000, agua: 12000, energia: 23000,
+              unidadeId: 1,
+              aluguel: 65000,
+              agua: 12000,
+              energia: 23000,
               status: 'paga'),
           cobrancaJson(2,
               unidadeId: 2,
@@ -47,8 +50,7 @@ void main() {
       });
 
   Future<(PainelViewModel, CompetenciaStore)> montar(ApiFalsa api) async {
-    final competencia =
-        CompetenciaStore(CompetenciaRepository(api.cliente));
+    final competencia = CompetenciaStore(CompetenciaRepository(api.cliente));
     await competencia.carregar();
 
     final vm = PainelViewModel(
@@ -75,7 +77,8 @@ void main() {
 
     expect(vm.totalRecebido, 100000);
     expect(vm.totalEmAberto, 90000);
-    expect(vm.resumoRecebimento, r'R$ 900,00 em aberto  ·  R$ 1.000,00 recebido');
+    expect(
+        vm.resumoRecebimento, r'R$ 900,00 em aberto  ·  R$ 1.000,00 recebido');
   });
 
   test('so ha cobranca para abrir onde o mes foi fechado', () async {
@@ -86,7 +89,8 @@ void main() {
     // comprovante do inquilino.
     expect(vm.temCobranca(unidades[0]), isTrue, reason: 'paga, mas existe');
     expect(vm.temCobranca(unidades[1]), isTrue);
-    expect(vm.temCobranca(unidades[2]), isFalse, reason: 'vaga, nem cobranca ha');
+    expect(vm.temCobranca(unidades[2]), isFalse,
+        reason: 'vaga, nem cobranca ha');
 
     expect(vm.cobrancaDa(unidades[0])!.paga, isTrue);
     expect(vm.cobrancaDa(unidades[1])!.paga, isFalse);
@@ -103,8 +107,13 @@ void main() {
     competencia.selecionar('2026-10');
     await vm.carregar();
 
-    expect(api.chamadas.where((c) => c.url.path.endsWith('/unidades')).last
-        .url.queryParameters['competencia'], '2026-10');
+    expect(
+        api.chamadas
+            .where((c) => c.url.path.endsWith('/unidades'))
+            .last
+            .url
+            .queryParameters['competencia'],
+        '2026-10');
     expect(vm.competenciaFormatada, 'Outubro de 2026');
   });
 
@@ -127,8 +136,8 @@ void main() {
     final (vm, _) = await montar(cenario());
 
     expect(vm.imoveis.single.id, 1);
-    expect(vm.identificacoesPorImovel[1],
-        ['Kitnet 01', 'Kitnet 02', 'Kitnet 03']);
+    expect(
+        vm.identificacoesPorImovel[1], ['Kitnet 01', 'Kitnet 02', 'Kitnet 03']);
   });
 
   group('pagamento informado pelo inquilino', () {
@@ -136,7 +145,10 @@ void main() {
       final api = cenario();
       api.rotas['GET /cobrancas'] = [
         cobrancaJson(1,
-            unidadeId: 1, aluguel: 65000, agua: 12000, energia: 23000,
+            unidadeId: 1,
+            aluguel: 65000,
+            agua: 12000,
+            energia: 23000,
             status: 'paga'),
         cobrancaJson(2,
             unidadeId: 2,
@@ -165,8 +177,8 @@ void main() {
     test('o cabecalho conta quantos esperam conferencia', () async {
       final (vm, _) = await montar(comAviso());
 
-      expect(vm.resumoAvisos,
-          '1 pagamento informado, aguardando sua conferencia');
+      expect(
+          vm.resumoAvisos, '1 pagamento informado, aguardando sua conferencia');
     });
 
     test('sem aviso nenhum, a linha nao aparece', () async {
@@ -194,8 +206,7 @@ void main() {
     expect(vm.grupos, isEmpty);
   });
 
-  test('mes sem fechamento nenhum nao mostra a linha de recebimento',
-      () async {
+  test('mes sem fechamento nenhum nao mostra a linha de recebimento', () async {
     final api = ApiFalsa({
       'GET /competencias': [competenciaJson('2026-11', atual: true)],
       'GET /imoveis': [imovelJson(1)],

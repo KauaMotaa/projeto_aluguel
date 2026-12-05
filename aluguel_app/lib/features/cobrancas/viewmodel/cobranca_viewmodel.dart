@@ -74,6 +74,7 @@ class CobrancaViewModel extends ChangeNotifier {
     return '${cobranca.inquilino} informou ${Formatters.moeda(aviso.valor)} '
         'por $rotulo em ${Formatters.data(aviso.dataPagamento)}.';
   }
+
   String get aluguelFormatado => Formatters.moeda(cobranca.valorAluguel);
   String get aguaFormatada => Formatters.moeda(cobranca.valorAgua);
   String get energiaFormatada => Formatters.moeda(cobranca.valorEnergia);

@@ -58,9 +58,8 @@ class BarrasConsumo extends StatelessWidget {
     ];
     // Sem nada lancado nao ha escala, e dividir por zero daria barra
     // infinita. A escala tambem nunca e menor que o maior valor.
-    final maximo = valores.isEmpty
-        ? 0.0
-        : valores.reduce((a, b) => a > b ? a : b);
+    final maximo =
+        valores.isEmpty ? 0.0 : valores.reduce((a, b) => a > b ? a : b);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -91,9 +90,7 @@ class BarrasConsumo extends StatelessWidget {
                       child: Container(
                         height: _alturaDa(barra, maximo),
                         decoration: BoxDecoration(
-                          color: barra.valor == null
-                              ? AppColors.border
-                              : cor,
+                          color: barra.valor == null ? AppColors.border : cor,
                           borderRadius: BorderRadius.circular(
                             AppSpacing.radiusSmall / 2,
                           ),

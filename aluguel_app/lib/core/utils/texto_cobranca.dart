@@ -34,8 +34,10 @@ class TextoCobranca {
           '  ${_origem(cobranca.detalheEnergia!, 'energia')}',
         'Total: ${Formatters.moeda(cobranca.valorTotal)}',
         '',
-        if (cobranca.paga) 'Situação: pago'
-        else 'Vence em ${Formatters.data(cobranca.vencimento)}',
+        if (cobranca.paga)
+          'Situação: pago'
+        else
+          'Vence em ${Formatters.data(cobranca.vencimento)}',
         '',
         // A linha que evita a discussão de todo mês: sem ela o inquilino
         // soma a própria leitura, acha menos do que está cobrado, e a

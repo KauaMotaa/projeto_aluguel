@@ -49,8 +49,7 @@ class _LeiturasView extends StatelessWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Leituras do mes',
-                style: AppTypography.appBar),
+            const Text('Leituras do mes', style: AppTypography.appBar),
             Text(
               '$endereco  ·  ${vm.competenciaFormatada}',
               style: AppTypography.caption.copyWith(
@@ -214,8 +213,7 @@ class _TarjaSincronia extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cor = pendente ? AppColors.warning : AppColors.textSecondary;
-    final fundo =
-        pendente ? AppColors.warningSurface : AppColors.surfaceMuted;
+    final fundo = pendente ? AppColors.warningSurface : AppColors.surfaceMuted;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.sm + AppSpacing.xs),

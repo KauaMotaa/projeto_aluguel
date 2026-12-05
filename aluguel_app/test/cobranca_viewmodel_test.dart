@@ -50,7 +50,8 @@ void main() {
     vm.validar();
 
     expect(vm.erroValor, isNull, reason: 'parcial e valido, nao e erro');
-    expect(vm.avisoValor, r'Pagamento parcial: a cobranca fica aberta por R$ 511,15');
+    expect(vm.avisoValor,
+        r'Pagamento parcial: a cobranca fica aberta por R$ 511,15');
     expect(vm.podeSalvar, isTrue);
   });
 

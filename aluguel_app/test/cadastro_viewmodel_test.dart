@@ -48,8 +48,8 @@ void main() {
       vm.controllerIdentificacao.text = 'kitnet 02';
       vm.validar();
 
-      expect(vm.erroIdentificacao,
-          'Este ponto ja tem uma unidade com esse nome');
+      expect(
+          vm.erroIdentificacao, 'Este ponto ja tem uma unidade com esse nome');
       expect(vm.podeSalvar, isFalse);
     });
 
@@ -130,7 +130,8 @@ void main() {
             inquilinoJson(1, 'Maria Souza', unidades: ['Kitnet 01']),
             inquilinoJson(2, 'Pedro Lima'),
           ],
-          'POST /contratos': contratoJson(inquilinoId: 2, inquilino: 'Pedro Lima'),
+          'POST /contratos':
+              contratoJson(inquilinoId: 2, inquilino: 'Pedro Lima'),
         });
 
     test('o titulo diz qual unidade esta sendo alugada', () {
@@ -148,7 +149,8 @@ void main() {
       expect(vm.avisoInquilino, 'Maria Souza ja ocupa Kitnet 01');
 
       vm.escolherInquilino(2);
-      expect(vm.avisoInquilino, isNull, reason: 'Pedro nao mora em lugar nenhum');
+      expect(vm.avisoInquilino, isNull,
+          reason: 'Pedro nao mora em lugar nenhum');
     });
 
     test('sem ninguem cadastrado, abre direto no nome novo', () async {
@@ -240,8 +242,7 @@ void main() {
     test('contrato duplicado volta como erro da API', () async {
       final api = ApiFalsa({
         'GET /inquilinos': [inquilinoJson(2, 'Pedro Lima')],
-        'POST /contratos':
-            const Falha(409, 'A unidade ja tem contrato ativo'),
+        'POST /contratos': const Falha(409, 'A unidade ja tem contrato ativo'),
       });
       final vm = montar(api);
       await vm.carregar();

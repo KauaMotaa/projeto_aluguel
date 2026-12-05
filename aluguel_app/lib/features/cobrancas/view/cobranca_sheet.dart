@@ -81,7 +81,8 @@ class _CobrancaView extends StatelessWidget {
 
     return Padding(
       // Sobe com o teclado: sem isso o campo de valor fica atras dele.
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg,
@@ -180,61 +181,62 @@ class _CobrancaView extends StatelessWidget {
               ],
               const SizedBox(height: AppSpacing.lg),
               const Text('Valor recebido', style: AppTypography.caption),
-            const SizedBox(height: 5),
-            TextField(
-              controller: vm.controllerValor,
-              onChanged: (_) => vm.validar(),
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
-              ],
-              style: AppTypography.subtitle,
-              decoration: InputDecoration(
-                prefixText: 'R\$ ',
-                prefixStyle: AppTypography.subtitle,
-                errorText: vm.erroValor,
-              ),
-            ),
-            if (vm.avisoValor != null) ...[
               const SizedBox(height: 5),
-              Text(
-                vm.avisoValor!,
-                style: AppTypography.caption.copyWith(
-                  fontSize: 11,
-                  color: AppColors.warning,
+              TextField(
+                controller: vm.controllerValor,
+                onChanged: (_) => vm.validar(),
+                keyboardType:
+                    const TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                ],
+                style: AppTypography.subtitle,
+                decoration: InputDecoration(
+                  prefixText: 'R\$ ',
+                  prefixStyle: AppTypography.subtitle,
+                  errorText: vm.erroValor,
                 ),
               ),
-            ],
-            const SizedBox(height: AppSpacing.md),
-            const Text('Forma', style: AppTypography.caption),
-            const SizedBox(height: 6),
-            FormaPagamento(
-              formas: CobrancaViewModel.formas,
-              selecionada: vm.forma,
-              onEscolher: vm.escolherForma,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              'Lancamento em ${vm.dataFormatada}',
-              style: AppTypography.caption.copyWith(fontSize: 11),
-            ),
-            if (vm.erro != null) ...[
-              const SizedBox(height: AppSpacing.md),
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.sm + AppSpacing.xs),
-                decoration: BoxDecoration(
-                  color: AppColors.dangerSurface,
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusSmall),
-                ),
-                child: Text(
-                  vm.erro!,
+              if (vm.avisoValor != null) ...[
+                const SizedBox(height: 5),
+                Text(
+                  vm.avisoValor!,
                   style: AppTypography.caption.copyWith(
-                    color: AppColors.danger,
-                    fontSize: 12,
+                    fontSize: 11,
+                    color: AppColors.warning,
                   ),
                 ),
+              ],
+              const SizedBox(height: AppSpacing.md),
+              const Text('Forma', style: AppTypography.caption),
+              const SizedBox(height: 6),
+              FormaPagamento(
+                formas: CobrancaViewModel.formas,
+                selecionada: vm.forma,
+                onEscolher: vm.escolherForma,
               ),
-            ],
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                'Lancamento em ${vm.dataFormatada}',
+                style: AppTypography.caption.copyWith(fontSize: 11),
+              ),
+              if (vm.erro != null) ...[
+                const SizedBox(height: AppSpacing.md),
+                Container(
+                  padding: const EdgeInsets.all(AppSpacing.sm + AppSpacing.xs),
+                  decoration: BoxDecoration(
+                    color: AppColors.dangerSurface,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusSmall),
+                  ),
+                  child: Text(
+                    vm.erro!,
+                    style: AppTypography.caption.copyWith(
+                      color: AppColors.danger,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: AppSpacing.lg),
               AppButton.primary(
                 label: 'Registrar pagamento',

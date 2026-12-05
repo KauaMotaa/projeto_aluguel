@@ -27,10 +27,14 @@ ApiFalsa comHistorico() => ApiFalsa({
 ApiFalsa semHistorico() => ApiFalsa({
       'GET /leituras': [
         leituraJson(1,
-            tipo: 'agua', valorAnterior: 142.5, mediaConsumo: 7.0,
+            tipo: 'agua',
+            valorAnterior: 142.5,
+            mediaConsumo: 7.0,
             mesesHistorico: 1),
         leituraJson(1,
-            tipo: 'energia', valorAnterior: 3180, mediaConsumo: 160.0,
+            tipo: 'energia',
+            valorAnterior: 3180,
+            mediaConsumo: 160.0,
             mesesHistorico: 1),
       ],
     });
@@ -48,8 +52,8 @@ Future<LeiturasViewModel> montar(ApiFalsa api, {LeiturasLocais? locais}) async {
 /// Faz o que o `TextField` faz na tela: poe o texto no controller e
 /// avisa a ViewModel. Chamar so `validar` nao preenche o campo, e o
 /// salvamento le o campo.
-void digitar(LeiturasViewModel vm, LinhaLeitura linha, String tipo,
-    String texto) {
+void digitar(
+    LeiturasViewModel vm, LinhaLeitura linha, String tipo, String texto) {
   if (tipo == 'agua') {
     linha.controllerAgua.text = texto;
   } else {
@@ -151,12 +155,10 @@ void main() {
 
     vm.validar(linha, 'energia', '4780'); // dez vezes a media
 
-    expect(linha.avisoEnergia, isNull,
-        reason: 'um mes so nao e media de nada');
+    expect(linha.avisoEnergia, isNull, reason: 'um mes so nao e media de nada');
   });
 
-  test('o que ja estava lancado tambem e conferido ao abrir a tela',
-      () async {
+  test('o que ja estava lancado tambem e conferido ao abrir a tela', () async {
     final api = ApiFalsa({
       'GET /leituras': [
         leituraJson(1,
@@ -300,8 +302,8 @@ void main() {
       final vm = await montar(api, locais: locais);
 
       digitar(vm, vm.linhas.single, 'energia', '3340');
-      api.rotas['POST /leituras'] =
-          const Falha(422, 'Kitnet 01: leitura de energia e menor que a anterior');
+      api.rotas['POST /leituras'] = const Falha(
+          422, 'Kitnet 01: leitura de energia e menor que a anterior');
 
       // Repetir um 422 mais tarde daria 422 de novo: guardar na fila so
       // adiaria o problema e deixaria quem digitou achando que resolveu.

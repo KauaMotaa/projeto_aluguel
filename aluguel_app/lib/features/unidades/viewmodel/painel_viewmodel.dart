@@ -121,7 +121,9 @@ class PainelViewModel extends ChangeNotifier {
       final unidades = await _repo.listarUnidades(competencia: competencia);
       final cobrancas = await _cobrancas.listar(competencia: competencia);
 
-      _porUnidade = {for (final cobranca in cobrancas) cobranca.unidadeId: cobranca};
+      _porUnidade = {
+        for (final cobranca in cobrancas) cobranca.unidadeId: cobranca
+      };
 
       _grupos = imoveis.map((imovel) {
         final doImovel =

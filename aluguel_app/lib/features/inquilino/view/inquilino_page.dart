@@ -45,7 +45,8 @@ class _InquilinoView extends StatelessWidget {
   /// o card passa a mostrar que ha algo aguardando conferencia.
   Future<void> _avisar(BuildContext context, Cobranca cobranca) async {
     final vm = context.read<InquilinoViewModel>();
-    final mensagem = await AvisoPagamentoSheet.abrir(context, cobranca: cobranca);
+    final mensagem =
+        await AvisoPagamentoSheet.abrir(context, cobranca: cobranca);
     if (mensagem == null || !context.mounted) return;
 
     ScaffoldMessenger.of(context)
@@ -203,7 +204,8 @@ class _Cabecalho extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       vm.nome,
-                      style: AppTypography.title.copyWith(color: AppColors.onPrimary),
+                      style: AppTypography.title
+                          .copyWith(color: AppColors.onPrimary),
                     ),
                   ],
                 ),

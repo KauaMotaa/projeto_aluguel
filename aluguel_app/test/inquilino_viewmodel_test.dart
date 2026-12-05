@@ -20,8 +20,8 @@ Map<String, Object?> comQuebra({
       energia: 23580,
       competencia: competencia,
       status: status,
-      detalheAgua: detalheJson(
-          consumo: 7.5, rateioComum: 0.333, valorUnitario: 1600.0),
+      detalheAgua:
+          detalheJson(consumo: 7.5, rateioComum: 0.333, valorUnitario: 1600.0),
       detalheEnergia: detalheJson(
           consumo: 165.0, rateioComum: 25.0, valorUnitario: 124.1071),
     );
@@ -87,8 +87,7 @@ void main() {
           reason: 'sem quebra em lugar nenhum, nao ha o que explicar');
     });
 
-    test('a explicacao do rateio aparece uma vez, quando ha quebra',
-        () async {
+    test('a explicacao do rateio aparece uma vez, quando ha quebra', () async {
       final vm = await montar(cenario());
 
       expect(vm.explicacaoDoRateio, contains('dividida igualmente'));
@@ -168,7 +167,8 @@ void main() {
       expect(cobranca.foiAvisada, isTrue);
       expect(cobranca.paga, isFalse, reason: 'o aviso nao quita nada');
       expect(vm.rotuloDoAviso(cobranca), 'Corrigir o aviso');
-      expect(vm.avisoEnviadoDe(cobranca),
+      expect(
+          vm.avisoEnviadoDe(cobranca),
           r'Voce informou R$ 1.000,00 em 12/11/2026. '
           'Aguardando a confirmacao do proprietario.');
     });
@@ -288,8 +288,7 @@ Vence em 10/11/2026
       expect(TextoCobranca.corpo(cobranca), contains('Água: '));
     });
 
-    test('o comprovante de cobranca paga diz pago, nao vencimento',
-        () async {
+    test('o comprovante de cobranca paga diz pago, nao vencimento', () async {
       final vm = await montar(cenario(cobrancas: [comQuebra(status: 'paga')]));
 
       final texto = TextoCobranca.corpo(vm.cobrancas.single);

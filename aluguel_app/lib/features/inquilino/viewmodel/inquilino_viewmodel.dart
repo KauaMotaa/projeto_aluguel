@@ -60,8 +60,7 @@ class InquilinoViewModel extends ChangeNotifier {
 
   List<Cobranca> get emAberto => _cobrancas.where((c) => !c.paga).toList();
 
-  int get totalEmAberto =>
-      emAberto.fold(0, (soma, c) => soma + c.valorTotal);
+  int get totalEmAberto => emAberto.fold(0, (soma, c) => soma + c.valorTotal);
 
   String get totalFormatado => Formatters.moeda(totalEmAberto);
 
@@ -184,9 +183,8 @@ class InquilinoViewModel extends ChangeNotifier {
 
   /// Guiao do travessao: consumo nao lancado e diferente de consumo zero,
   /// e o mes em andamento costuma ter so um dos medidores lido.
-  String aguaConsumidaDe(PontoConsumo ponto) => ponto.agua == null
-      ? '—'
-      : Formatters.consumo(ponto.agua!, 'agua');
+  String aguaConsumidaDe(PontoConsumo ponto) =>
+      ponto.agua == null ? '—' : Formatters.consumo(ponto.agua!, 'agua');
 
   String energiaConsumidaDe(PontoConsumo ponto) => ponto.energia == null
       ? '—'
