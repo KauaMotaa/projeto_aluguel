@@ -32,6 +32,10 @@ class AppColors {
   /// Fundo de controle desligado.
   static const Color disabled = Color(0xFFC3CCC9);
 
+  /// Sombra projetada. Usada so para destacar a moldura de celular no
+  /// navegador — a interface em si e plana, de proposito.
+  static const Color sombra = Color(0x1F000000);
+
   static const Color textPrimary = Color(0xFF16201E);
   static const Color textSecondary = Color(0xFF5E6B68);
 
