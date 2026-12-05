@@ -81,6 +81,32 @@ flutter run --dart-define=API_URL=http://192.168.0.15:8000/api/v1
 
 Troque `192.168.0.15` pelo seu IP de verdade.
 
+**No navegador**, para quando não há emulador à mão — numa máquina fraca,
+ou para mostrar o app em tela compartilhada. Gere a pasta `web/` uma vez
+(ela fica fora do git) e sirva o build:
+
+```bash
+flutter create . --platforms=web --project-name aluguel_app
+flutter build web --release --dart-define=API_URL=http://localhost:8000/api/v1
+python -m http.server 5000 --directory build/web
+```
+
+Abra http://localhost:5000. Use **`--release`**: o modo de depuração na web
+compila por outro caminho e abre em segundos contados, não em instantes.
+
+Na web o app se desenha como um aparelho no meio da janela, em 412 px de
+largura, com a borda arredondada e uma sombra — é a `MolduraDeCelular`, em
+`core/widgets/`. A largura existe porque a interface foi desenhada para
+telefone e esticada num monitor não se parece com o que foi projetado. A
+margem e a sombra existem por um motivo menos óbvio: sem enxergar onde a
+tela do aparelho termina, a lista encostada na borda inferior da janela
+parece conteúdo cortado, e ninguém supõe que ela rola. Para rolar, o
+cursor precisa estar dentro do aparelho.
+
+O build da web é servido por um servidor de arquivos comum, que guarda em
+cache com folga. Depois de reconstruir, se a tela não mudar, sirva numa
+porta nova ou recarregue ignorando o cache (Ctrl-Shift-R).
+
 ## 4. Entrar
 
 | Perfil | Email | Senha |
@@ -95,53 +121,44 @@ vai para o painel, inquilino vai para o painel dele.
 
 ---
 
-## O que dá para fazer no app hoje
+## O que o app faz
 
-1. **Entrar** como proprietário.
-2. **Painel** com as unidades agrupadas por endereço, subtotal por ponto e
-   o total faturado no topo, mais a linha de quanto está em aberto e quanto
-   já foi recebido.
-3. **Trocar de mês** — toque no nome do mês, no cabeçalho. A lista vem da
-   API: os meses que têm lançamento, mais o mês corrente, com o quanto de
-   cada um já foi fechado. O mock carrega setembro, outubro e novembro de
-   2026.
-4. **Leituras** — lançar água e energia de cada unidade, com a leitura
-   anterior ao lado e recusa de valor menor que ela.
-5. **Prévia do fechamento** — ver o rateio calculado unidade por unidade,
-   com os alertas que travam o fechamento. Se a fatura da concessionária
-   estiver faltando, o alerta traz o atalho para lançá-la; se já estiver
-   lançada, o cartão dela tem *Corrigir*.
-6. **Fatura da concessionária** — o valor da conta e o consumo do relógio
-   geral, um par por medidor. A tela mostra quanto os submedidores já
-   somam e recusa consumo menor que isso.
-7. **Confirmar** e gerar as cobranças. O painel se atualiza sozinho na
-   volta: os totais deixam de ser R$ 0,00 e os status aparecem.
-8. **Registrar o pagamento** — toque no card de uma unidade com cobrança
-   aberta. A folha mostra a quebra entre aluguel, água e energia, o valor
-   já preenchido com o total e a forma de pagamento.
-9. **Cadastrar uma unidade** — o botão *Nova unidade*, no canto do painel.
-   Ela nasce vaga.
-10. **Alugar** — toque num card vago, inclusive na Kitnet 03 que já vem
-    vazia. Dá para escolher alguém já cadastrado ou cadastrar um nome novo
-    ali mesmo.
-11. **Compartilhar a cobrança** — na mesma folha, o botão manda a quebra
-    para o inquilino pelo WhatsApp. Funciona também com a cobrança já
-    paga, que aí vale de comprovante.
-12. **Sair** e entrar como `maria@exemplo.com`. O painel dela mostra as
-    cobranças com a conta explicada — cada parcela diz quanto foi medido,
-    quanto coube de área comum e o preço do mês — e o histórico de consumo
-    em gráfico, com a comparação com o mês anterior.
-13. **Avisar que paguei**, no card da cobrança em aberto. Repare que a
-    cobrança **continua em aberto** depois: o aviso é um recado, não um
-    pagamento.
-14. **Sair** e voltar como proprietário: o card da Kitnet 01 está em
-    destaque, o cabeçalho avisa que há um pagamento informado, e a folha
-    abre preenchida com o que a Maria disse. Confirme, e o aviso some.
+O login decide a tela: proprietário e inquilino veem sistemas diferentes.
 
-O segundo ponto (Quadra 104 Sul) começa sem leitura e sem fatura. Abra a
-prévia dele para ver os dois alertas e o botão desabilitado — e, se quiser,
-leve ele até o fim sem sair do app: lance as leituras das duas casas, lance
-as duas faturas pelo atalho do alerta e feche o mês.
+### Proprietário
+
+O painel lista as unidades agrupadas por ponto, com subtotal de cada um, o
+total faturado no mês e quanto disso está em aberto ou já foi recebido. O
+mês fica no cabeçalho e é o único filtro do app: a lista de meses vem da
+API, e o app abre no mais recente que tem lançamento.
+
+O ciclo do mês tem três etapas. As **leituras** registram água e energia de
+cada unidade, com a leitura anterior ao lado. A **fatura da concessionária**
+registra o valor da conta e o consumo do relógio geral, um par por medidor.
+A **prévia do fechamento** mostra o rateio calculado unidade por unidade e
+os alertas que impedem fechar — fatura faltando, leitura faltando, medidor
+que andou para trás. Confirmada, ela gera uma cobrança por contrato ativo.
+
+Cada cobrança pode ser compartilhada com o inquilino pelo menu de
+compartilhamento do sistema, ou ter o pagamento registrado — inclusive
+parcial. O cadastro cobre unidade nova, que nasce vaga, e o contrato que a
+aluga, com inquilino já cadastrado ou um nome novo.
+
+### Inquilino
+
+Vê as próprias cobranças com a conta explicada: cada parcela mostra quanto
+o submedidor marcou, quanto coube de área comum e o preço da unidade de
+consumo naquele mês. O histórico de consumo aparece em gráfico, com a
+comparação com o mês anterior. Ele pode guardar o comprovante e avisar que
+pagou — o que não quita a cobrança, apenas avisa o proprietário.
+
+### O cenário que o mock carrega
+
+Dois pontos. O primeiro, **Rua das Palmeiras, 240**, tem quatro unidades
+(uma vaga) com leituras e faturas de novembro lançadas: fecha sem
+pendência. O segundo, **Quadra 104 Sul**, está sem leituras e sem faturas,
+e serve para ver os alertas da prévia. Setembro e outubro já vêm fechados,
+para o histórico do inquilino não abrir vazio.
 
 ## Testes automatizados
 
@@ -153,7 +170,7 @@ cd aluguel_app
 flutter test
 ```
 
-São 128 testes. Eles trocam o cliente HTTP por um de mentira, então passam
+São 131 testes. Eles trocam o cliente HTTP por um de mentira, então passam
 pela conversão de JSON e pelo tratamento de erro de verdade. Detalhe do
 que cobrem em [`aluguel_app/README.md`](aluguel_app/README.md).
 
@@ -165,65 +182,47 @@ cd api_mock
 .venv\Scripts\python -m pytest -q
 ```
 
-## Testes que valem fazer na mão
+## Regras que a tela não explica sozinha
 
-Na tela de leituras, digite um valor **menor** que a leitura anterior. O
-campo fica vermelho, a legenda explica, e o botão de salvar desabilita. Essa
-mesma regra está repetida na API, que devolve 422 — validar nos dois lados é
-de propósito: o app evita a viagem, a API garante a integridade.
+**Leitura menor que a anterior é recusada nos dois lados.** O app desabilita
+o botão e a API devolve 422. A repetição é de propósito: o app evita a
+viagem, a API garante a integridade de quem chamar por fora.
 
-Na tela de fatura, digite um consumo **menor** que a soma dos submedidores
-que a legenda mostra. O campo barra. Essa é a regra que a API não pega na
-entrada: ela aceita o lançamento e só acusa depois, na prévia, com
-`consumo_medido_acima_da_fatura`. Barrar no campo evita lançar, ir fechar e
-descobrir lá que não dá.
+**Consumo da fatura abaixo da soma dos submedidores é barrado no campo.**
+Essa a API não pega na entrada — ela aceita o lançamento e só acusa depois,
+na prévia, com `consumo_medido_acima_da_fatura`. Barrar no campo evita
+lançar, ir fechar e descobrir lá que não dá.
 
-No seletor de mês, vá para **outubro de 2026**. A Kitnet 02 está
-*atrasada*: toque nela e registre um pagamento **menor** que o total. A
-folha avisa, antes de salvar, que a cobrança fica aberta pela diferença — e
-depois de salvar ela continua atrasada no painel, porque a API só marca como
-paga quando a soma dos lançamentos cobre o total. Registre a diferença e o
-status vira *paga*. Tentar pagar de novo devolve 409, que aparece na folha.
+**Consumo fora do padrão é aviso, não erro.** Acima de três vezes a média
+daquele medidor, o campo fica âmbar e o botão continua ligado. A regra de
+"não pode ser menor que a anterior" não pega o erro mais comum, que é a
+tecla a mais: 3650 no lugar de 365 passa por ela. Mas um mês de consumo
+alto também acontece de verdade, e quem decide é quem está lançando.
 
-O teste que mais vale é o **sem sinal**, porque é o cenário real: ler
-submedidor é na garagem. Abra as leituras do primeiro ponto com o mock no
-ar, volte, e então **pare o uvicorn** (Ctrl-C). Abra as leituras de novo:
-a tela continua abrindo, com uma tarja dizendo que está mostrando o que
-foi carregado da última vez. Digite uma leitura e salve: em vez de erro,
-aparece "Guardado no aparelho". Volte e entre de novo — o valor está lá,
-marcado como pendente. Suba o uvicorn, toque em salvar, e a pendência some.
+**Sem sinal, a leitura fica guardada no aparelho.** Ler submedidor é na
+garagem, no quadro de luz. A tela abre com o que foi carregado da última
+vez, o lançamento responde "Guardado no aparelho" em vez de erro, e a
+pendência sobe quando a rede volta. Falha de rede vira fila; recusa do
+servidor não, porque repetir daria o mesmo erro.
 
-Ainda nas leituras, digite um valor **dez vezes maior** que o normal
-daquela unidade (3650 no lugar de 365, por exemplo). O campo fica âmbar e
-diz quantas vezes passou da média. Note que o botão de salvar **continua
-ligado**: é aviso, não erro. Um mês de consumo alto acontece de verdade, e
-quem decide é quem está lá.
+**Unidade nova trava o fechamento até ter leitura.** Ela entra na divisão
+do consumo comum, e fechar sem a leitura dela jogaria a conta daquela
+kitnet nos vizinhos.
 
-O cadastro tem um teste de duas pontas. Cadastre uma unidade nova no
-primeiro ponto, alugue ela, e **abra a prévia desse ponto**: o fechamento
-que antes passava agora trava, com `leitura_faltando` da unidade nova. É o
-rateio levando a unidade a sério — ela entra na divisão do consumo comum, e
-fechar sem a leitura dela jogaria a conta dessa kitnet nos vizinhos. Lance
-as leituras dela e a prévia volta a passar, com o rateio recalculado entre
-uma unidade a mais.
+**Nome de unidade repetido no mesmo ponto é barrado só pelo app.** A API
+aceita, e duas "Kitnet 01" no mesmo endereço viram problema depois, na hora
+de lançar leitura.
 
-Ainda no cadastro: tente dar à unidade nova um nome que já existe no ponto
-("Kitnet 01"). O campo barra. Essa validação é só do app — a API aceita
-nome repetido, e duas "Kitnet 01" no mesmo endereço são um problema na hora
-de lançar leitura, não agora.
+**Pagamento parcial mantém a cobrança aberta.** A API soma os lançamentos e
+só marca como paga quando eles cobrem o total; lançar de novo numa paga
+devolve 409. Quem decide o status é ela, não o app.
 
-O **aviso de pagamento** é um teste de duas pontas, e o detalhe que vale
-observar é o que *não* acontece. Como Maria, avise que pagou e volte ao
-card: a cobrança segue **em aberto**, com a linha dizendo que está
-aguardando. Entre como proprietário e abra aquele card: o valor e a forma
-já vêm preenchidos com o que ela informou, e é só conferir e lançar. Só
-então o status vira *paga*, e o aviso some dos dois lados.
-
-O último é a volta completa entre os dois perfis. Entre como proprietário,
-feche novembro no primeiro ponto, saia e entre como `maria@exemplo.com`:
-setembro e outubro aparecem pagos, e novembro aparece **em aberto**, com o
-vencimento em 10/11 e o total somando no topo da tela. É o mesmo cálculo
-do rateio chegando no inquilino.
+**O aviso de pagamento não quita nada.** O inquilino informa valor, data e
+forma; a cobrança segue em aberto, com a linha de que está aguardando. Do
+lado do proprietário o card ganha destaque e a folha abre preenchida com o
+que foi informado. Só o lançamento dele muda o status, e aí o aviso some
+dos dois lados. Deixar o inquilino quitar sozinho faria a cobrança aparecer
+paga para os dois sem ninguém ter conferido.
 
 ## Se reiniciar o mock
 

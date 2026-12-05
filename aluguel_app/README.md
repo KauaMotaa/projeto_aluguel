@@ -262,6 +262,18 @@ Repository: recebem dado por parâmetro e devolvem callback.
 | `BarrasConsumo` | consumo mês a mês |
 | `SectionHeader` | endereço do ponto com subtotal |
 | `EmptyState` | lista vazia e erro de carga |
+| `MolduraDeCelular` | só na web: segura a largura de telefone |
+
+A `MolduraDeCelular` envolve toda tela pelo `builder` do `MaterialApp`, para
+alcançar também as que o Navigator abre por cima, e no Android ela devolve
+o filho sem tocar em nada — ali a tela já é a do aparelho. Na web ela
+centraliza o app em 412 px, com margem, canto arredondado e sombra. A
+largura é pelo desenho: a interface foi feita para telefone e esticada num
+monitor não se parece com o que foi projetado. A margem e a sombra são o
+que faz a borda inferior existir aos olhos de quem vê — encostada na borda
+da janela, a lista parecia conteúdo cortado em vez de lista que rola. É o
+único lugar do app com sombra, e a `AppColors.sombra` existe só para ele:
+a interface em si é plana, de propósito.
 
 `ValueRow.comOrigem` e `FormaPagamento` nasceram de necessidades das duas
 pontas: a primeira porque "R$ 125,34" não diz nada a quem vai pagar, e a
@@ -336,7 +348,7 @@ ponto do padrão.
 flutter test
 ```
 
-128 testes, e nenhum deles precisa da API no ar. O dublê não é o
+131 testes, e nenhum deles precisa da API no ar. O dublê não é o
 repository: é o `http.Client` de dentro do `ApiClient`, trocado por um
 `MockClient` em `test/support/api_falsa.dart`. Assim o teste passa pela
 conversão de JSON, pela query string e pelo tratamento de erro de verdade,
