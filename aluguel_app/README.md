@@ -306,6 +306,25 @@ As variações são **construtores nomeados** (padrão Factory), não um
 parâmetro `tipo` com `switch` dentro do `build`. A chamada fica legível e a
 variante vira parte da assinatura.
 
+A separação das camadas também se confere de fora. O ViewModel não importa
+`material.dart` — só `foundation.dart`, ou `widgets.dart` quando precisa de
+`TextEditingController`. Não é preciosismo de import: com o Material aberto,
+a camada que não deve saber que existe tela alcança `Scaffold`, `Colors` e
+`Theme`, e nada impediria isso de acontecer sem querer.
+
+```bash
+grep -rn "package:flutter/material" --include=*.dart lib/features/*/viewmodel/
+```
+
+Silêncio de novo. E os três comandos que dizem que o projeto está no padrão
+da linguagem, não só no nosso:
+
+```bash
+flutter analyze
+dart format --output=none --set-exit-if-changed lib test
+flutter test
+```
+
 ## A fatura entra pela prévia
 
 A tela de fatura (`features/faturas/`) não tem botão no painel: ela se abre
